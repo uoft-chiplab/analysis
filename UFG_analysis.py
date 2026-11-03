@@ -14,12 +14,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import quad, tplquad
 from scipy.optimize import root_scalar
-import pickle
 import os
 from preamble import *
 from library import plt_settings, tint_shade_color, tintshade, pi, mK, hbar
-from contact_correlations.contact_tabulated import ContactInterpolation
-from contact_correlations.baryrat import BarycentricRational
+from contact_tabulated import ContactInterpolation
+from baryrat import BarycentricRational
 
 # paths
 proj_path = os.path.dirname(os.path.realpath(__file__))
