@@ -262,9 +262,9 @@ class Data:
 		
 	# group by scan name, compute mean 
 	def group_by_mean(self, scan_name):
-		mean = self.data.groupby([scan_name]).mean().reset_index()
-		sem = self.data.groupby([scan_name]).sem().reset_index().add_prefix("em_")
-		std = self.data.groupby([scan_name]).std().reset_index().add_prefix("e_")
+		mean = self.data.groupby([scan_name]).mean(numeric_only=True).reset_index()
+		sem = self.data.groupby([scan_name]).sem(numeric_only=True).reset_index().add_prefix("em_")
+		std = self.data.groupby([scan_name]).std(numeric_only=True).reset_index().add_prefix("e_")
 		self.avg_data = pd.concat([mean, std, sem], axis=1)
 		
 	# group by scan name, compute mendian 
