@@ -22,22 +22,24 @@ from scipy.optimize import curve_fit
 
 plt.rcParams.update({"figure.figsize": [5,3.5]})
 
-scan ='FB'
-FB_val = 48.39
-freq_centre = 3.22
-file = "2026-10-27_D_e.csv"
+scan ='VVA'
+FB_val = 3.29
+freq_centre = 7.09
+file = "2026-12-10_M_e.csv"
 
 
 if (scan == 'FB') :
-	names = ['FB', 'Li.nfit']
-	names = ['phaseO', 'c5']
-	# guess = [0.25, FB_val, 0.05, 0]
-	guess = [20000, FB_val, 0.05, 70000]
+	names = ['FB', 'fraction95']
+	# names = ['FB', 'Li.nfit']
+	# names = ['phaseO', 'c5']
+	guess = [0.25, FB_val, 0.05, 0]
+	# guess = [-60000, FB_val, 0.05, 70000]
 	fit_func=Sinc2
 
 elif scan == 'VVA':
-	names = ['VVA', 'ROIsum']
-	guess = [0.1,2.1,0.1]
+	names = ['VVA', 'fraction95']
+	# names = ['VVA', 'G.nfit']
+	guess = [-0.1,2,0.1]
 	fit_func=Parabola
 
 # if (scan == 'freq') :
@@ -66,7 +68,7 @@ print("--------------------------")
 run = Data(file)
 # run.data = run.data.dropna()
 
-# rundata = run.data.drop(9)
+# run.data = run.data.drop(6)
 
 # y=rundata['fraction95']
 # x=rundata['VVA']

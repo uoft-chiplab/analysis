@@ -84,7 +84,7 @@ colors = ["blue", "orange", "green", "red",
 		  "khaki", "silver", "chocolate", "chartreuse"]
 
 # matplotlib default colors
-colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', 
+colors = ["#51a3e6ca", "#f34ea1d8", "#b966f0d1", "#e7885ce4", '#9467bd', 
  '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']
 
 light_colors = []
@@ -237,7 +237,7 @@ def deBroglie(T):
 	return h/np.sqrt(2*pi*mK*kB*T)
 
 def deBroglie_kHz(T):
-	return np.sqrt(hbar/(mK*T*1e3))
+	return (hbar/(mK*T*1e3))**0.5
 
 def EhfFieldInTesla(B, F, mF):
 	term1 = -ahf/4 + gI * uB * mF * B

@@ -135,48 +135,6 @@ def plotsinc2(filename, datatype='raw', names=['freq','fraction95'], avg=False, 
 	plt.show(figures)
 
 
-# plotting raw data with Trap Freq function 
-
-def plottrapfreq(filename, datatyp='raw', names=['freq','fraction95'], avg=False, autofind=True, guess=None, residualss=False, fit=True, fittype='TrapFreq'):
-	"""
-	Inputs: filename, header names - names=['',''], autofind (False is manually inputted path), guess for fit (None is automated guess) [A, b, l, x0, C, D], residualss (true is have them appear) 
-	
-	Returns: trap freq fit, A*np.exp(-x/b)*(np.sin(l * x - x0)) +  C + D*x
-	"""
-	# plot data
-	if fit is True :
-		if avg is True :
-			figures = [avgdata(filename, datatype, names, fittype='TrapFreq')]
-		else :
-			figures = [plots(filename, datatype, names, guess, fittype='TrapFreq')]
-	# plot residuals
-	if residualss is True:
-		figures.append(residuals(filename, datatype, names, guess, fittype='TrapFreq'))
-	plt.show(figures)
-	
-	
-
-# plotting raw data with Trap Freq function 
-
-def plottrapfreq2(filename, datatype='raw', names=['freq','fraction95'], avg=False, autofind=True, guess=None, residualss=False, fit=True, fittype='TrapFreq2'):
-	"""
-	Inputs: filename, header names - names=['',''], autofind (False is manually inputted path), guess for fit (None is automated guess) [A, b, l, x0, C], residualss (true is have them appear) 
-	
-	Returns: trap freq fit without linear term, A*np.exp(-x/b)*(np.sin(l * x - x0)) +  C 
-	"""
-	if fit is True :
-		if avg is True :
-			figures = [avgdata(filename, datatype, names, fittype='TrapFreq2')]
-		else :
-			figures = [plots(filename, datatype, names, guess, fittype='TrapFreq2')]
-	if residualss is True:
-		figures.append(residuals(filename, datatype, names, guess, fittype='TrapFreq2'))
-	plt.show(figures)
-	
-
-#plotting raw data with Rabi Freq function  
-
-
 def plotrabifreq(filename, datatype='raw', names=['freq','fraction95'], avg=False, autofind=True, guess=None, residualss=False, fit=True, fittype='RabiFreq'):
 	"""
 	Inputs: filename, header names - names=['',''], autofind (False is manually inputted path), guess for fit (None is automated guess) [A, b, x0, C], residualss (true is have them appear) 

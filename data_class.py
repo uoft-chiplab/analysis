@@ -437,12 +437,12 @@ class Data:
 								 headers=param_names)
 		print(self.parameter_table)
 # 		
-		if fit_func == TrapFreq2:
-			freq = self.popt[2]*10**3/2/np.pi
-			er = self.perr[2]*10**3/2/np.pi
-			ot = self.popt[1]*self.popt[2]
-			print('The trap frequency is {:.6f} +/-{:.2}'.format(freq,er))
-			print('omega*tau is',ot)
+		# if fit_func == TrapFreq2:
+		# 	freq = self.popt[2]*10**3/2/np.pi
+		# 	er = self.perr[2]*10**3/2/np.pi
+		# 	ot = self.popt[1]*self.popt[2]
+		# 	print('The trap frequency is {:.6f} +/-{:.2}'.format(freq,er))
+		# 	print('omega*tau is',ot)
  							
 		if hasattr(self, 'ax'): # check for plot
 			num = 500
